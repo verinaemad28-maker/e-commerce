@@ -1,0 +1,39 @@
+<section class="bg-grey-100 rounded-lg  p-4  w-5/6 mx-auto my-14">
+  <h1 class="text-xl font-bold text-gray-700 mb-5">login now</h1>
+  <form [formGroup]="loginForm" (ngSubmit)="submitForm()">
+
+    <div class="mb-5">
+      <label for="Email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Email:</label>
+      <input type="email" id="Email" formControlName="email" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      @if (loginForm.get('email')?.touched && loginForm.get('email')?.invalid) {
+        <div class="text-red-600 text-xs mt-1">
+          @if (loginForm.get('email')?.errors?.['required']) { Email is required. }
+          @if (loginForm.get('email')?.errors?.['email']) { Email is not valid. }
+        </div>
+      }
+    </div>
+    <div class="mb-5">
+      <label for="Password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Password:</label>
+      <input type="password" id="Password" formControlName="password" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      @if (loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+        <div class="text-red-600 text-xs mt-1">
+          @if (loginForm.get('password')?.errors?.['required']) { Password is required. }
+          @if (loginForm.get('password')?.errors?.['pattern']) { Password must be at least 6 characters. }
+        </div>
+      }
+    </div>
+
+    <a routerLink="/forgot" class="text-sky-600 cursor-pointer">forgotPassword</a>
+
+    <div class="flex justify-end">
+      <button [disabled]="isLoading" type="submit" class="btn w-fit">login now
+        @if(isLoading) {
+            <span><i class="fa fa-spinner animate-spin"></i></span>
+        }
+      </button>
+    </div>
+    @if (msgError) {
+      <p class="text-center text-red-800 mt-4 p-4 bg-red-200">{{msgError}}</p>
+    }
+  </form>
+</section>

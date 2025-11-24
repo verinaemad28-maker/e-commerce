@@ -1,0 +1,41 @@
+<section class=" bg-gray-200 p-4">
+    <div class="container grid sm:grid-cols-12 gap-10">
+        <div class="col-span-8 bg-white rounded-lg shadow p-4">
+            <div class="flex items-center space-x-4">
+                <h1>Cart</h1>
+                <span>{{cartDetails.products.length}} Item</span>
+            </div>
+
+            @for (item of cartDetails.products; track item.product._id) {
+                            <div class="bg-white p-2 rounded shadow my-2 border grid sm:grid-cols-12">
+                <div class="col-span-1">
+                    <img [src]="item.product.imageCover" class="w-full" [alt]="item.product.title">
+                </div>
+                <div class="col-span-11 flex justify-between items-center">
+                    <div>
+                        <h3>{{item.product.title}}</h3>
+                        <div class="flex items-center space-x-6 my-3">
+                            <div class="bg-gray-200 border rounded-lg flex items-center space-x-10 py-1 px-2">
+                                <button (click)="updateCount(item.product._id, item.count - 1)" class="cursor-pointer"><i class="fas fa-minus"></i></button>
+                                <span>{{item.count}}</span>
+                                <button (click)="updateCount(item.product._id, item.count + 1)" class="cursor-pointer"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <button (click)="removeItem(item.product._id)" class="cursor-pointer"><i class="fas fa-trash-can"></i></button>
+                        </div>
+                    </div>
+                    <span>{{item.price * item.count}} EGP</span>
+                </div>
+            </div>
+            }
+        </div>
+        <div class="col-span-4 bg-white rounded-lg shadow p-4">
+        <h2 class="text-2xl">Order Summary</h2>
+        <div class="flex justify-between items-center my-4">
+            <h3>Price</h3>
+            <h4>{{cartDetails.totalCartPrice}}</h4>
+        </div>
+        <button [routerLink]="['/payments', cartDetails._id]" class="btn">proceed to checkout</button>
+    </div>
+    </div>
+
+</section>

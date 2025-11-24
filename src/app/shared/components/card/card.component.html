@@ -1,0 +1,16 @@
+
+ <div  class="card overflow-hidden group/card ">
+     <div class="cursor-pointer" [routerLink]="['/details', product.slug, product.id]">
+        <img [src]="product.imageCover" class="w-full  rounded-t" [alt]="product.title"/>
+     <h3 class="text-sm text-green-600">{{ product.category.name}}</h3>
+     <h4 class="text-sm py-2">{{ product.title | term: 3 }}</h4>
+     <div class="flex justify-between items-center">
+             <span>{{ product.price}} EGP</span>
+             <span><i class="fas fa-star text-amber-400"></i> {{ product.ratingsAverage }}</span>
+     </div>
+     </div>
+     <button (click)="addProductItemToCart(product.id)"
+     class="btn translate-y-[125%] group-hover/card:translate-y-0 transition-all duration-500"> + Add</button>
+     <i class="fas fa-heart text-2xl px-2"></i>
+ </div>
+ 

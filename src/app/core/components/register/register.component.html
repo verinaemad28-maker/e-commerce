@@ -1,0 +1,67 @@
+<section class="bg-grey-100 rounded-lg  p-4  w-5/6 mx-auto my-14">
+  <h1 class="text-xl font-bold text-gray-700 mb-5">Register now</h1>
+  <form [formGroup]="registerForm" (ngSubmit)="submitForm()">
+    <div class="mb-5">
+      <label for="Name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Name:</label>
+      <input type="text" id="Name" formControlName="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      @if (registerForm.get('name')?.touched && registerForm.get('name')?.invalid) {
+        <div class="text-red-600 text-xs mt-1">
+          @if (registerForm.get('name')?.errors?.['required']) { Name is required. }
+          @if (registerForm.get('name')?.errors?.['minlength']) { Name must be at least 3 characters. }
+          @if (registerForm.get('name')?.errors?.['maxlength']) { Name must be at most 20 characters. }
+        </div>
+      }
+    </div>
+    <div class="mb-5">
+      <label for="Email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Email:</label>
+      <input type="email" id="Email" formControlName="email" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      @if (registerForm.get('email')?.touched && registerForm.get('email')?.invalid) {
+        <div class="text-red-600 text-xs mt-1">
+          @if (registerForm.get('email')?.errors?.['required']) { Email is required. }
+          @if (registerForm.get('email')?.errors?.['email']) { Email is not valid. }
+        </div>
+      }
+    </div>
+    <div class="mb-5">
+      <label for="Password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Password:</label>
+      <input type="password" id="Password" formControlName="password" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      @if (registerForm.get('password')?.touched && registerForm.get('password')?.invalid) {
+        <div class="text-red-600 text-xs mt-1">
+          @if (registerForm.get('password')?.errors?.['required']) { Password is required. }
+          @if (registerForm.get('password')?.errors?.['pattern']) { Password must be at least 6 characters. }
+        </div>
+      }
+    </div>
+    <div class="mb-5">
+      <label for="Re-Password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Re-Password:</label>
+      <input type="password" id="Re-Password" formControlName="rePassword" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      @if (registerForm.get('rePassword')?.touched && (registerForm.get('rePassword')?.invalid || registerForm.errors?.['mismatch'])) {
+        <div class="text-red-600 text-xs mt-1">
+          @if (registerForm.get('rePassword')?.errors?.['required']) { Re-Password is required. }
+          @if (registerForm.get('rePassword')?.errors?.['pattern']) { Re-Password must be at least 6 characters. }
+          @if (registerForm.errors?.['mismatch']) { Passwords do not match. }
+        </div>
+      }
+    </div>
+    <div class="mb-5">
+      <label for="Phone" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Phone:</label>
+      <input type="tel" id="Phone" formControlName="phone" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      @if (registerForm.get('phone')?.touched && registerForm.get('phone')?.invalid) {
+        <div class="text-red-600 text-xs mt-1">
+          @if (registerForm.get('phone')?.errors?.['required']) { Phone is required. }
+          @if (registerForm.get('phone')?.errors?.['pattern']) { Phone is not valid. }
+        </div>
+      }
+    </div>
+    <div class="flex justify-end">
+      <button [disabled]="isLoading" type="submit" class="btn w-fit">Register now
+        @if(isLoading) {
+            <span><i class="fa fa-spinner animate-spin"></i></span>
+        }
+      </button>
+    </div>
+    @if (msgError) {
+      <p class="text-center text-red-800 mt-4 p-4 bg-red-200">{{msgError}}</p>
+    }
+  </form>
+</section>
